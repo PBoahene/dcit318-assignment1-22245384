@@ -1,21 +1,49 @@
-﻿Console.Write("Enter the first side: ");
-double side1 = Convert.ToDouble(Console.ReadLine());
+﻿using System;
 
-Console.Write("Enter the second side: ");
-double side2 = Convert.ToDouble(Console.ReadLine());
+namespace TriangleTypeIdentifier
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("=== Triangle Type Identifier ===");
 
-Console.Write("Enter the third side: ");
-double side3 = Convert.ToDouble(Console.ReadLine());
+            double sideA = ReadSide("Side A");
+            double sideB = ReadSide("Side B");
+            double sideC = ReadSide("Side C");
 
-if (side1 == side2 && side2 == side3)
-{
-    Console.WriteLine("Triangle Type: Equilateral");
-}
-else if (side1 == side2 || side1 == side3 || side2 == side3)
-{
-    Console.WriteLine("Triangle Type: Isosceles");
-}
-else
-{
-    Console.WriteLine("Triangle Type: Scalene");
-}
+            if (sideA <= 0 || sideB <= 0 || sideC <= 0)
+            {
+                Console.WriteLine("Error: All sides must be greater than 0.");
+            }
+            else if (!IsValidTriangle(sideA, sideB, sideC))
+            {
+                Console.WriteLine("Error: These lengths do not form a valid triangle.");
+            }
+            else
+            {
+                string triangleType = GetTriangleType(sideA, sideB, sideC);
+                Console.WriteLine($"\nSides: {sideA}, {sideB}, {sideC}");
+                Console.WriteLine($"Triangle Type: {triangleType}");
+            }
+
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+
+        static double ReadSide(string label)
+        {
+            double value;
+            while (true)
+            {
+                Console.Write($"Enter length of {label}: ");
+                string input = Console.ReadLine();
+
+                if (double.TryParse(input, out value))
+                    return value;
+
+                Console.WriteLine("Invalid input. Please enter a numeric value.");
+            }
+        }
+
+        static bool IsValidTriangle(double a, double b,
